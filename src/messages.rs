@@ -3,9 +3,9 @@ use common::chunks::block_position::BlockPosition;
 use common::chunks::chunk_data::BlockDataInfo;
 use common::chunks::chunk_data::{BlockIndexType, ChunkData};
 use common::chunks::chunk_position::ChunkPosition;
-use common::commands::complitions::{CompleteRequest, CompleteResponse};
 use common::chunks::position::Vector3;
 use common::chunks::rotation::Rotation;
+use common::commands::complitions::{CompleteRequest, CompleteResponse};
 use common::inventory::inventory::{ClientInventory, InventoryType};
 use common::inventory::item::ClientItem;
 use serde::{Deserialize, Serialize};
@@ -206,6 +206,12 @@ pub enum ServerMessages {
     },
 
     InventoryStream(InventoryStream),
+
+    ServerScriptEvent {
+        plugin_slug: String,
+        slug: String,
+        json: String,
+    },
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
